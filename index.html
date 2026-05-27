@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncFit - Execução</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>SyncFit</h1>
+            <p>Protocolo de Emagrecimento Definitivo</p>
+        </header>
+
+        <!-- Botões de Navegação Principal -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('treino')">Treinos</button>
+            <button class="tab-btn" onclick="switchTab('dieta')">Dieta</button>
+            <button class="tab-btn" onclick="switchTab('resultados')">Resultados</button>
+        </div>
+
+        <!-- ==========================================
+             ABA 1: TREINOS (Com Sub-abas Academia/Casa)
+             ========================================== -->
+        <div id="treino" class="tab-content active">
+            
+            <div class="sub-tabs">
+                <button class="sub-tab-btn active" onclick="switchSubTab('treino-academia')">Na Academia</button>
+                <button class="sub-tab-btn" onclick="switchSubTab('treino-casa')">Em Casa</button>
+            </div>
+
+            <!-- OPÇÃO 1: ACADEMIA -->
+            <div id="treino-academia" class="sub-tab-content active">
+                <div class="card">
+                    <h2 class="section-title">Rotina: Academia</h2>
+                    <ul class="task-list">
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Segunda: Força A (Pernas)</strong>
+                                <div class="exercise-list">
+                                    <p>• Agachamento Livre: 4x 10-12 reps</p>
+                                    <p>• Leg Press 45º: 4x 12 reps</p>
+                                    <p>• Cadeira Extensora: 3x 15 reps (falha)</p>
+                                    <p>• Elevação Pélvica: 4x 12 reps</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Terça: Cardio Contínuo</strong>
+                                <div class="exercise-list">
+                                    <p>• Esteira/Bike: 30 a 40 min em ritmo moderado.</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Quarta: Força B (Superiores e Core)</strong>
+                                <div class="exercise-list">
+                                    <p>• Supino Reto: 4x 10-12 reps</p>
+                                    <p>• Puxada Alta na Polia: 4x 10-12 reps</p>
+                                    <p>• Desenvolvimento: 3x 12 reps</p>
+                                    <p>• Prancha Abdominal: 3x tempo máximo</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Quinta: Descanso Ativo</strong>
+                                <div class="exercise-list">
+                                    <p>• Alongamento global: 15 min focados em mobilidade.</p>
+                                    <p>• Caminhada leve opcional (20 min) para circulação.</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Sexta: Força C (Full Body) + HIIT</strong>
+                                <div class="exercise-list">
+                                    <p>• Levantamento Terra ou Stiff: 4x 10 reps</p>
+                                    <p>• Remada Curvada: 3x 12 reps</p>
+                                    <p>• Supino Inclinado: 3x 12 reps</p>
+                                    <p>• HIIT (Esteira/Bike): 15 min (1 min forte / 1 min fraco).</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Sábado: Lazer Ativo</strong>
+                                <div class="exercise-list">
+                                    <p>• Atividade não estruturada: Andar de bicicleta, jogar futebol, natação, ou uma caminhada no parque.</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Domingo: Descanso Total</strong>
+                                <div class="exercise-list">
+                                    <p>• Recuperação do sistema nervoso e muscular. O músculo cresce e se consolida no descanso.</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- OPÇÃO 2: EM CASA -->
+            <div id="treino-casa" class="sub-tab-content">
+                <div class="card">
+                    <h2 class="section-title">Rotina: Em Casa (Sem Equipamento)</h2>
+                    <ul class="task-list">
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Segunda: Força Inferior (Peso Corporal)</strong>
+                                <div class="exercise-list">
+                                    <p>• Agachamento Livre: 4x 15 a 20 reps</p>
+                                    <p>• Afundo Alternado: 4x 12 reps (cada perna)</p>
+                                    <p>• Elevação Pélvica no Chão: 4x 20 reps</p>
+                                    <p>• Panturrilha em pé: 4x até queimar</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Terça: Cardio HIT no Chão</strong>
+                                <div class="exercise-list">
+                                    <p>• Polichinelos: 1 min</p>
+                                    <p>• Corrida Estacionária: 1 min</p>
+                                    <p>• Burpees (ou meio-burpee): 1 min</p>
+                                    <p>• Descanso: 1 min. <em>Repita o ciclo 5 vezes.</em></p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Quarta: Força Superior & Core</strong>
+                                <div class="exercise-list">
+                                    <p>• Flexão de Braço (pode apoiar joelhos): 4x máximo</p>
+                                    <p>• Mergulho de Tríceps (apoiado no sofá/cadeira): 3x 12 reps</p>
+                                    <p>• Prancha Abdominal: 3x máximo de tempo</p>
+                                    <p>• Extensão Lombar (Superman): 3x 15 reps</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Quinta: Mobilidade e Flexibilidade</strong>
+                                <div class="exercise-list">
+                                    <p>• 20 minutos de alongamentos estáticos para pernas, costas e peitoral. Melhora a postura e evita lesões.</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Sexta: Full Body Metabólico</strong>
+                                <div class="exercise-list">
+                                    <p>• Agachamento com Salto: 3x 15 reps</p>
+                                    <p>• Flexão de Braço: 3x máximo</p>
+                                    <p>• Mountain Climbers (Alpinista): 3x 30 seg</p>
+                                    <p>• Prancha Toca-Ombros: 3x 20 toques</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Sábado: Movimento ao Ar Livre</strong>
+                                <div class="exercise-list">
+                                    <p>• Caminhada rápida ou corrida leve na rua/parque por 40 minutos. Mudar de ambiente ajuda a manter o foco.</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                        <li class="task-item" onclick="toggleTask(this)">
+                            <div class="task-info">
+                                <strong>Domingo: Descanso Total</strong>
+                                <div class="exercise-list">
+                                    <p>• Zero exercícios. Foque apenas em manter a hidratação e a dieta planejada.</p>
+                                </div>
+                            </div>
+                            <div class="checkbox"></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==========================================
+             ABA 2: DIETA
+             ========================================== -->
+        <div id="dieta" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">Plano Alimentar de Déficit</h2>
+                <ul class="task-list">
+                    <li class="task-item" onclick="toggleTask(this)">
+                        <div class="task-info">
+                            <strong>Café da Manhã</strong>
+                            <div class="exercise-list">
+                                <p>• 3 ovos mexidos ou cozidos</p>
+                                <p>• 1 fatia de pão de forma ou 30g de aveia</p>
+                                <p>• 1 porção de fruta</p>
+                            </div>
+                        </div>
+                        <div class="checkbox"></div>
+                    </li>
+                    <li class="task-item" onclick="toggleTask(this)">
+                        <div class="task-info">
+                            <strong>Almoço</strong>
+                            <div class="exercise-list">
+                                <p>• 150g de peito de frango grelhado ou magro</p>
+                                <p>• 100g de arroz</p>
+                                <p>• Salada verde à vontade</p>
+                            </div>
+                        </div>
+                        <div class="checkbox"></div>
+                    </li>
+                    <li class="task-item" onclick="toggleTask(this)">
+                        <div class="task-info">
+                            <strong>Jantar / Pós-Treino</strong>
+                            <div class="exercise-list">
+                                <p>• 120g de carne moída magra (patinho)</p>
+                                <p>• 150g de batata ou abóbora</p>
+                                <p>• Brócolis ou vegetais no vapor</p>
+                            </div>
+                        </div>
+                        <div class="checkbox"></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             ABA 3: RESULTADOS (Gráfico e Peso)
+             ========================================== -->
+        <div id="resultados" class="tab-content">
+            <div class="card">
+                <h2 class="section-title">Progresso Corporal</h2>
+                
+                <div class="weight-tracker">
+                    <div class="input-group">
+                        <label for="pesoInicial">Peso Inicial (kg)</label>
+                        <input type="number" id="pesoInicial" placeholder="Ex: 85.0" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="pesoAtual">Peso Atual (kg)</label>
+                        <input type="number" id="pesoAtual" placeholder="Ex: 83.5" step="0.1">
+                    </div>
+                </div>
+
+                <button class="btn-update" onclick="calcularProgresso()">Atualizar Peso</button>
+
+                <div class="result-highlight">
+                    <span style="font-size: 14px; color: var(--text-muted); text-transform: uppercase;">Total Eliminado</span>
+                    <h3 id="resultadoKg">0.0 kg</h3>
+                </div>
+
+                <h2 class="section-title" style="margin-top: 30px;">Frequência da Semana</h2>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 15px;">Simulação de dias concluídos (clique nas barras para marcar)</p>
+                
+                <div class="chart-container">
+                    <div class="bar-wrapper" onclick="toggleBar(this)">
+                        <div class="bar active" style="height: 80%;"></div>
+                        <span class="bar-label">Seg</span>
+                    </div>
+                    <div class="bar-wrapper" onclick="toggleBar(this)">
+                        <div class="bar active" style="height: 100%;"></div>
+                        <span class="bar-label">Ter</span>
+                    </div>
+                    <div class="bar-wrapper" onclick="toggleBar(this)">
+                        <div class="bar active" style="height: 90%;"></div>
+                        <span class="bar-label">Qua</span>
+                    </div>
+                    <div class="bar-wrapper" onclick="toggleBar(this)">
+                        <div class="bar" style="height: 20%;"></div>
+                        <span class="bar-label">Qui</span>
+                    </div>
+                    <div class="bar-wrapper" onclick="toggleBar(this)">
+                        <div class="bar" style="height: 20%;"></div>
+                        <span class="bar-label">Sex</span>
+                    </div>
+                    <div class="bar-wrapper" onclick="toggleBar(this)">
+                        <div class="bar" style="height: 20%;"></div>
+                        <span class="bar-label">Sáb</span>
+                    </div>
+                    <div class="bar-wrapper" onclick="toggleBar(this)">
+                        <div class="bar" style="height: 20%;"></div>
+                        <span class="bar-label">Dom</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function switchSubTab(subTabId) {
+            document.querySelectorAll('.sub-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.sub-tab-content').forEach(content => content.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(subTabId).classList.add('active');
+        }
+
+        function toggleTask(element) {
+            element.classList.toggle('completed');
+        }
+
+        function calcularProgresso() {
+            const pesoInical = parseFloat(document.getElementById('pesoInicial').value);
+            const pesoAtual = parseFloat(document.getElementById('pesoAtual').value);
+            const displayResultado = document.getElementById('resultadoKg');
+
+            if (isNaN(pesoInical) || isNaN(pesoAtual)) {
+                alert("Por favor, preencha os dois campos com números válidos.");
+                return;
+            }
+
+            const diferenca = pesoInical - pesoAtual;
+            
+            if (diferenca > 0) {
+                displayResultado.innerText = `-${diferenca.toFixed(1)} kg`;
+                displayResultado.style.color = "var(--success-color)";
+            } else if (diferenca < 0) {
+                displayResultado.innerText = `+${Math.abs(diferenca).toFixed(1)} kg`;
+                displayResultado.style.color = "var(--accent-color)";
+            } else {
+                displayResultado.innerText = `0.0 kg`;
+                displayResultado.style.color = "var(--text-muted)";
+            }
+        }
+
+        function toggleBar(wrapper) {
+            const bar = wrapper.querySelector('.bar');
+            bar.classList.toggle('active');
+            if(bar.classList.contains('active')) {
+                bar.style.height = (Math.floor(Math.random() * 40) + 60) + '%';
+            } else {
+                bar.style.height = '20%';
+            }
+        }
+    </script>
+</body>
+</html>
